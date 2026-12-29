@@ -21,7 +21,11 @@ GitHub Pages deployment must be tested separately.
 The workflow at `../../.github/workflows/pages-spikes.yml` copies this directory to
 the Pages artifact and deploys it. The expected repository is
 `pte-reviewer-spike`. Enable GitHub Pages with **GitHub Actions** as the
-publishing source. Pushes deploy only from the repository's default branch.
+publishing source before the first workflow run: repository **Settings →
+Pages → Build and deployment → Source → GitHub Actions**. The configure-pages
+step inspects the enabled Pages site; it does not enable Pages automatically
+with the workflow's default `GITHUB_TOKEN`. Pushes deploy only from the
+repository's default branch.
 
 The base path is selected in this order: `workflow_dispatch` input
 `base_path`, repository Actions variable `BASE_PATH`, then
