@@ -1,0 +1,54 @@
+{
+  "status": "unverified",
+  "piperLicensingGuideUrl": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md",
+  "note": "Every candidate remains unverified. Read the voice MODEL_CARD, its linked dataset licence/source, the full training-base chain, and the Piper licensing guide. Do not treat this list as approval to redistribute a model or generated audio.",
+  "candidates": [
+    {
+      "voiceId": "en_GB-alba-medium",
+      "reviewStatus": "unverified",
+      "testStatus": "untested",
+      "modelCardUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_GB/alba/medium/MODEL_CARD",
+      "datasetSourceUrl": "https://datashare.ed.ac.uk/handle/10283/3270",
+      "datasetLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "trainingBaseModelCardUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_US/hifi_tts_92/medium/MODEL_CARD",
+      "trainingBaseDatasetUrl": "https://www.openslr.org/109/",
+      "trainingBaseDatasetLicenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "generatedAudioRedistributionReview": "unverified"
+    },
+    {
+      "voiceId": "en_GB-cori-medium",
+      "reviewStatus": "unverified",
+      "testStatus": "untested",
+      "modelCardUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_GB/cori/medium/MODEL_CARD",
+      "datasetSourceUrl": "https://www.openslr.org/109/",
+      "datasetLicenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "trainingBaseModelCardUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_US/hifi_tts_92/medium/MODEL_CARD",
+      "trainingBaseDatasetUrl": "https://www.openslr.org/109/",
+      "trainingBaseDatasetLicenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "generatedAudioRedistributionReview": "unverified"
+    },
+    {
+      "voiceId": "en_US-amy-medium",
+      "reviewStatus": "unverified",
+      "testStatus": "untested",
+      "modelCardUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_US/amy/medium/MODEL_CARD",
+      "datasetSourceUrl": "https://github.com/MycroftAI/mimic3-voices",
+      "datasetLicenseUrl": "https://github.com/MycroftAI/mimic3-voices/blob/master/LICENSE",
+      "trainingBaseModelCardUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_US/hifi_tts_92/medium/MODEL_CARD",
+      "trainingBaseDatasetUrl": "https://www.openslr.org/109/",
+      "trainingBaseDatasetLicenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "generatedAudioRedistributionReview": "unverified"
+    },
+    {
+      "voiceId": "en_US-lessac-high",
+      "reviewStatus": "unverified",
+      "testStatus": "untested",
+      "modelCardUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/en/en_US/lessac/high/MODEL_CARD",
+      "datasetSourceUrl": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/",
+      "datasetLicenseUrl": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html",
+      "trainingBaseModelCardUrl": null,
+      "trainingBaseDatasetUrl": null,
+      "generatedAudioRedistributionReview": "unverified"
+    }
+  ]
+}

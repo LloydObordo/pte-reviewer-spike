@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="Isolated PTE reviewer browser capability spikes">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+    <title>PTE Reviewer - Phase 0 Spikes</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/pwa">PTE Reviewer <span>Phase 0 spikes</span></a>
+      <span id="connection-state" class="status" role="status">Checking connection…</span>
+    </header>
+    <div class="shell">
+      <nav aria-label="Spike panels">
+        <a href="#/pwa">GitHub Pages PWA</a>
+        <a href="#/providers">Gemini / local endpoint</a>
+        <a href="#/speech">Web Speech consent</a>
+        <a href="#/recording">Audio recording</a>
+        <a href="#/audio">AAC / Opus and offline cache</a>
+      </nav>
+      <main>
+        <section class="panel" id="pwa-panel">
+          <h1>GitHub Pages PWA</h1>
+          <p>Verify this page is served from the repository subpath, then test install and offline reload on the deployed site.</p>
+          <p class="note">Result labels are manual. Leave each as UNTESTED until you perform that probe; labels are not saved.</p>
+          <div class="probe-status">
+            <label for="status-pwa">GitHub Pages PWA result</label>
+            <select id="status-pwa" class="result-status">
+              <option value="untested" selected>UNTESTED</option>
+              <option value="pass">PASS</option>
+              <option value="fail">FAIL</option>
+            </select>
+          </div>
+          <dl class="facts">
+            <dt>Page URL</dt><dd id="page-url"></dd>
+            <dt>Page origin</dt><dd id="page-origin"></dd>
+            <dt>Path</dt><dd id="page-path"></dd>
+            <dt>Pages base path</dt><dd id="base-path"></dd>
+            <dt>Browser/version</dt><dd id="browser-version"></dd>
+            <dt>Exact user agent</dt><dd id="user-agent"></dd>
+            <dt>Expected service-worker scope</dt><dd id="expected-scope"></dd>
+            <dt>Service worker</dt><dd id="sw-state">Not registered</dd>
+          </dl>
+          <div class="actions">
+            <button id="install-button" type="button" disabled>Install app</button>
+            <button id="check-sw-button" type="button">Refresh PWA status</button>
+          </div>
+          <p id="install-note" class="note">On iOS Safari, use Share → Add to Home Screen. Install UI varies by browser.</p>
+          <p id="pwa-result" class="result" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" id="providers-panel" hidden>
+          <h1>Gemini / local endpoint</h1>
+          <p class="warning">Synthetic prompt only. Do not enter study content. The Gemini request sends the synthetic prompt and throwaway key to Google.</p>
+          <form id="gemini-form">
+            <h2>Gemini OpenAI-compatible endpoint</h2>
+            <div class="probe-status">
+              <label for="status-gemini">Gemini probe result</label>
+              <select id="status-gemini" class="result-status">
+                <option value="untested" selected>UNTESTED</option>
+                <option value="pass">PASS</option>
+                <option value="fail">FAIL</option>
+              </select>
+            </div>
+            <label for="gemini-model">Model name</label>
+            <input id="gemini-model" name="model" autocomplete="off" required>
+            <label for="gemini-key">Throwaway API key (runtime only)</label>
+            <input id="gemini-key" name="key" type="password" autocomplete="new-password" spellcheck="false" required>
+            <button type="submit">Test Gemini CORS + streaming</button>
+          </form>
+          <form id="local-form">
+            <h2>Local OpenAI-compatible endpoint</h2>
+            <div class="probe-status">
+              <label for="status-local">Local endpoint probe result</label>
+              <select id="status-local" class="result-status">
+                <option value="untested" selected>UNTESTED</option>
+                <option value="pass">PASS</option>
+                <option value="fail">FAIL</option>
+              </select>
+            </div>
+            <label for="local-base">Base URL</label>
+            <input id="local-base" name="base" type="url" value="http://localhost:11434/v1" required>
+            <label for="local-model">Model name</label>
+            <input id="local-model" name="model" autocomplete="off" required>
+            <button type="submit">Test local endpoint</button>
+          </form>
+          <p id="provider-result" class="result" role="status" aria-live="polite"></p>
+          <pre id="provider-output" class="output" aria-live="polite"></pre>
+        </section>
+
+        <section class="panel" id="speech-panel" hidden>
+          <h1>Web Speech API consent</h1>
+          <div class="probe-status">
+            <label for="status-speech">Web Speech / consent result</label>
+            <select id="status-speech" class="result-status">
+              <option value="untested" selected>UNTESTED</option>
+              <option value="pass">PASS</option>
+              <option value="fail">FAIL</option>
+            </select>
+          </div>
+          <p id="speech-support" class="result" role="status"></p>
+          <p class="warning">ASSUMPTION: Web Speech may send audio to a browser vendor or remote service. The exact handling is not established by this spike. No recording/transcription starts until you consent and press Start.</p>
+          <label class="consent">
+            <input id="speech-consent" type="checkbox">
+            I understand this browser speech-recognition request may send my speech to an external service, and I consent to this test.
+          </label>
+          <div class="actions">
+            <button id="speech-start" type="button" disabled>Start recognition</button>
+            <button id="speech-stop" type="button" disabled>Stop</button>
+            <button id="speech-revoke" type="button">Revoke consent / clear result</button>
+          </div>
+          <p id="speech-result" class="result" role="status" aria-live="polite"></p>
+          <pre id="speech-transcript" class="output" aria-live="polite"></pre>
+        </section>
+
+        <section class="panel" id="recording-panel" hidden>
+          <h1>MediaRecorder</h1>
+          <div class="probe-status">
+            <label for="status-recording-desktop">Desktop recording result</label>
+            <select id="status-recording-desktop" class="result-status">
+              <option value="untested" selected>UNTESTED</option>
+              <option value="pass">PASS</option>
+              <option value="fail">FAIL</option>
+            </select>
+            <label for="status-recording-ios">iOS Safari recording result</label>
+            <select id="status-recording-ios" class="result-status">
+              <option value="untested" selected>UNTESTED</option>
+              <option value="pass">PASS</option>
+              <option value="fail">FAIL</option>
+            </select>
+          </div>
+          <p>Request microphone access only after a button press. This spike holds the recording in memory only.</p>
+          <label for="audio-input">Microphone</label>
+          <select id="audio-input">
+            <option value="">Default microphone</option>
+          </select>
+          <div class="actions">
+            <button id="mic-permission" type="button">Request microphone / list devices</button>
+            <button id="record-start" type="button" disabled>Start recording</button>
+            <button id="record-stop" type="button" disabled>Stop recording</button>
+          </div>
+          <p id="recording-state" class="result" role="status" aria-live="polite">No microphone permission requested.</p>
+          <audio id="recording-playback" controls hidden></audio>
+          <button id="recording-clear" type="button" hidden>Delete in-memory recording</button>
+          <p class="note">During manual testing, switch apps/tabs and test an interruption. This reports visibility/track events; it cannot simulate every phone interruption.</p>
+        </section>
+
+        <section class="panel" id="audio-panel" hidden>
+          <h1>AAC / Opus and offline audio cache</h1>
+          <h2>Compare licensed candidate audio</h2>
+          <div class="probe-status">
+            <label for="status-piper">Piper licence review result</label>
+            <select id="status-piper" class="result-status">
+              <option value="untested" selected>UNTESTED</option>
+              <option value="pass">PASS</option>
+              <option value="fail">FAIL</option>
+            </select>
+            <label for="status-codec">AAC / Opus comparison result</label>
+            <select id="status-codec" class="result-status">
+              <option value="untested" selected>UNTESTED</option>
+              <option value="pass">PASS</option>
+              <option value="fail">FAIL</option>
+            </select>
+          </div>
+          <p>Choose clips only after voice/output redistribution terms are reviewed. No files are uploaded by this panel.</p>
+          <label for="audio-files">Candidate audio clips</label>
+          <input id="audio-files" type="file" accept="audio/*" multiple>
+          <div id="audio-candidates" class="candidate-list"></div>
+          <h2>Scoped offline cache probe</h2>
+          <div class="probe-status">
+            <label for="status-audio-cache">Offline audio cache result</label>
+            <select id="status-audio-cache" class="result-status">
+              <option value="untested" selected>UNTESTED</option>
+              <option value="pass">PASS</option>
+              <option value="fail">FAIL</option>
+            </select>
+          </div>
+          <p>This creates a synthetic tone and stores it in CacheStorage under the current service-worker scope.</p>
+          <div class="actions">
+            <button id="cache-tone" type="button">Create and cache test tone</button>
+            <button id="play-cached-tone" type="button" disabled>Play cached tone</button>
+            <button id="delete-cached-tone" type="button">Delete cached tone</button>
+          </div>
+          <p id="audio-result" class="result" role="status" aria-live="polite"></p>
+          <audio id="cached-playback" controls hidden></audio>
+        </section>
+      </main>
+    </div>
+    <script src="./spike-config.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

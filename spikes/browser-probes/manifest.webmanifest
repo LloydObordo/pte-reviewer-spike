@@ -1,0 +1,10 @@
+{
+  "name": "PTE Reviewer Phase 0 Spikes",
+  "short_name": "PTE Spikes",
+  "description": "Isolated browser capability tests; not the application.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827"
+}

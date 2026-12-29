@@ -1,0 +1,61 @@
+name: Deploy Phase 0 browser probes
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      base_path:
+        description: "Pages base path, e.g. /pte-reviewer-spike/ or / for a custom domain"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BASE_PATH: ${{ github.event.inputs.base_path || vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Copy browser probes
+        shell: bash
+        run: |
+          if [[ "$BASE_PATH" != "/" && ! "$BASE_PATH" =~ ^(/[A-Za-z0-9._~%-]+)+/$ ]]; then
+            echo "::error::BASE_PATH must be / or a slash-delimited URL path."
+            exit 1
+          fi
+          site="$RUNNER_TEMP/gh-pages"
+          mkdir -p "$site"
+          cp -R spikes/browser-probes/. "$site/"
+          printf 'window.PTE_SPIKE_CONFIG = Object.freeze({basePath: "%s"});\n' "$BASE_PATH" > "$site/spike-config.js"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/gh-pages
+
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
